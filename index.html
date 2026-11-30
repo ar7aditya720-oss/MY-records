@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"/>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
 <div id="loading" class="loading"><div class="loader-mark">a.</div><p>BUILDING YOUR WORLD</p><span>Preparing the city…</span></div>
@@ -32,5 +31,5 @@
 <section class="below"><div><p class="eyebrow">THE IDEA</p><h2>Every place has<br/><em>a story to tell.</em></h2></div><p>From the things I'm learning to the projects I'm building, each district represents a different part of my journey. Explore at your own pace.</p></section>
 </main>
 <footer><span>© 2026 ADITYA RAJ</span><span>SMALL STEPS. BIG DREAMS.</span><a href="mailto:ar7aditya720@gmail.com">SAY HELLO ↗</a></footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js" onerror="document.querySelector('#loading').innerHTML='<div class=\'loader-mark\'>!</div><p>3D ENGINE FAILED TO LOAD</p><span>Check internet access to jsDelivr, then reload.</span>'"></script>
 </body></html>
