@@ -20,7 +20,7 @@
  <div class="hero-note"><span class="note-line"></span><span>AN INTERACTIVE PORTFOLIO EXPERIENCE</span></div>
 </section>
 <section class="world-wrap"><div class="world-top"><div><p class="eyebrow">THE WORLD OF ADITYA</p><h2>Explore my city<span>.</span></h2></div><div class="world-instructions"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><small>MOVE</small><span class="key key-e">E</span><small>ENTER</small></div></div>
-<div id="world" class="world"><canvas id="cityCanvas"></canvas><div class="world-vignette"></div>
+<div id="world" class="world"><canvas id="cityCanvas"></canvas><canvas id="fallbackCanvas" aria-label="Interactive illustrated city fallback"></canvas><div class="world-vignette"></div>
  <div class="world-label"><span class="pulse"></span><span id="worldMode">CINEMATIC TOUR</span><b id="worldLocation">CENTRAL DISTRICT</b></div>
  <div class="world-controls"><button id="tourBtn" class="control-btn">↻ Replay tour</button><button id="freeBtn" class="control-btn active">◎ Free explore</button><button id="resetBtn" class="control-btn">⌖ Reset view</button></div>
  <div id="nearby" class="nearby hidden"><span>YOU'RE NEAR</span><b id="nearbyName">ABOUT TOWER</b><small>Press <kbd>E</kbd> to enter</small></div>
@@ -31,5 +31,6 @@
 <section class="below"><div><p class="eyebrow">THE IDEA</p><h2>Every place has<br/><em>a story to tell.</em></h2></div><p>From the things I'm learning to the projects I'm building, each district represents a different part of my journey. Explore at your own pace.</p></section>
 </main>
 <footer><span>© 2026 ADITYA RAJ</span><span>SMALL STEPS. BIG DREAMS.</span><a href="mailto:ar7aditya720@gmail.com">SAY HELLO ↗</a></footer>
+<script src="fallback.js"></script>
 <script type="module" src="app.js" onerror="document.querySelector('#loading').innerHTML='<div class=\'loader-mark\'>!</div><p>3D ENGINE FAILED TO LOAD</p><span>Check internet access to jsDelivr, then reload.</span>'"></script>
 </body></html>
