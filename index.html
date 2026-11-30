@@ -1,66 +1,36 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f3ef" />
-  <meta name="description" content="Aditya Raj — BCA student, developer and AI enthusiast. Explore my developer city, projects, skills and achievements." />
-  <meta property="og:title" content="Aditya Raj — Developer City" />
-  <meta property="og:description" content="A little city built from learning, ideas and code." />
-  <title>Aditya Raj — Developer City</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#101716"/><meta name="description" content="Aditya Raj — a 3D portfolio city. Explore projects, skills and the journey."/>
+<title>ADITYA.DEV — Developer City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="wordmark" href="#" aria-label="Aditya home"><span class="mark">a.</span><span>ADITYA<span class="muted">.DEV</span></span></a>
-    <div class="top-actions">
-      <span class="live-note"><i></i> LEARNING · BUILDING · GROWING</span>
-      <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">☾ <span>Dark mode</span></button>
-    </div>
-  </header>
-
-  <main>
-    <section class="intro">
-      <div class="intro-copy">
-        <p class="eyebrow">WELCOME TO MY LITTLE CORNER OF THE INTERNET</p>
-        <h1>Aditya<br><em>Developer City.</em></h1>
-        <p class="lead">A city shaped by curiosity, small steps and big dreams. Take a walk around and explore what I'm learning and building.</p>
-        <div class="intro-meta"><span class="avatar">AR</span><span><b>Aditya Raj</b><small>BCA STUDENT / DEVELOPER / AI ENTHUSIAST</small></span></div>
-      </div>
-      <div class="city-status"><span class="status-dot"></span> CITY STATUS <b>UNDER CONSTRUCTION</b><small>Always learning. Always adding a floor.</small></div>
-    </section>
-
-    <section class="city-shell" aria-label="Interactive isometric developer city">
-      <div class="city-toolbar"><div><span class="eyebrow">THE MAP</span><h2>Explore the districts</h2></div><span class="map-hint">↗ Select a building to explore</span></div>
-      <div class="city-stage" id="cityStage">
-        <div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
-        <div class="city-ground">
-          <div class="road road-one"></div><div class="road road-two"></div>
-          <div class="park park-a"><i></i><i></i><i></i></div><div class="park park-b"><i></i><i></i></div>
-          <button class="district plaza" data-district="home" aria-label="Open Central Plaza"><span class="building b-plaza"><i class="roof"></i><i class="window-grid"></i><i class="door"></i></span><span class="district-label">01 · CENTRAL PLAZA</span></button>
-          <button class="district about" data-district="about" aria-label="Open About Tower"><span class="building b-about"><i class="roof"></i><i class="window-grid"></i><i class="door"></i></span><span class="district-label">02 · ABOUT TOWER</span></button>
-          <button class="district tech" data-district="skills" aria-label="Open Tech Park"><span class="building b-tech"><i class="roof"></i><i class="window-grid"></i><i class="door"></i></span><span class="district-label">03 · TECH PARK</span></button>
-          <button class="district campus" data-district="education" aria-label="Open Knowledge Campus"><span class="building b-campus"><i class="roof"></i><i class="window-grid"></i><i class="door"></i></span><span class="district-label">04 · KNOWLEDGE CAMPUS</span></button>
-          <button class="district innovation" data-district="projects" aria-label="Open Innovation Hub"><span class="building b-innovation"><i class="roof"></i><i class="window-grid"></i><i class="door"></i></span><span class="district-label">05 · INNOVATION HUB</span></button>
-          <button class="district awards" data-district="achievements" aria-label="Open Achievement Gallery"><span class="building b-awards"><i class="roof"></i><i class="window-grid"></i><i class="door"></i></span><span class="district-label">06 · ACHIEVEMENT GALLERY</span></button>
-          <button class="district connect" data-district="contact" aria-label="Open Connect Station"><span class="building b-connect"><i class="roof"></i><i class="window-grid"></i><i class="door"></i></span><span class="district-label">07 · CONNECT STATION</span></button>
-          <div class="tiny-car car-one"></div><div class="tiny-car car-two"></div>
-          <div class="city-sign">ADITYA.DEV <small>EST. WITH CURIOSITY</small></div>
-        </div>
-      </div>
-      <div class="map-footer"><span>✦ 7 DISTRICTS</span><span>BUILT WITH CURIOSITY</span><span>SCROLL TO EXPLORE</span></div>
-    </section>
-
-    <section class="content-panel" id="contentPanel" aria-live="polite">
-      <div class="panel-empty"><span class="panel-icon">⌖</span><p class="eyebrow">YOUR NEXT STOP</p><h2>Pick a district.<br><em>Open a new chapter.</em></h2><p>Every building has a story. Select any district in the city to see the details.</p></div>
-    </section>
-  </main>
-
-  <footer><span>© 2026 ADITYA RAJ</span><span>SMALL STEPS, BIG DREAMS <b>✳</b></span><a href="mailto:ar7aditya720@gmail.com">SAY HELLO ↗</a></footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<div id="loading" class="loading"><div class="loader-mark">a.</div><p>BUILDING YOUR WORLD</p><span>Preparing the city…</span></div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">a.</span> ADITYA<span>.DEV</span></a><div class="top-right"><span class="live"><i></i> LEARNING · BUILDING · GROWING</span><button id="soundlessTheme" class="glass-btn">☼ <span>Light</span></button></div></header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><p class="eyebrow">A PERSONAL WORLD, BUILT WITH CURIOSITY</p><h1>Welcome to<br/><em>my world.</em></h1><p class="hero-sub">I'm Aditya Raj — a BCA student, developer and AI enthusiast. This isn't a portfolio you scroll. It's a world you explore.</p>
+ <div class="hero-actions"><button id="startExplore" class="primary-btn">Explore the city <span>↗</span></button><button id="replayTour" class="text-btn">▶ Watch the intro</button></div>
+ <div class="identity"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3L8rkdjGh2WzOZzGrh9ZHhfh7xg/4ab690fe-f874-4d0c-9602-eb37fa39feb1.png" alt="Aditya Raj"/><div><b>Aditya Raj</b><small>BCA STUDENT / DEVELOPER / AI ENTHUSIAST</small></div></div>
+ </div>
+ <div class="hero-note"><span class="note-line"></span><span>AN INTERACTIVE PORTFOLIO EXPERIENCE</span></div>
+</section>
+<section class="world-wrap"><div class="world-top"><div><p class="eyebrow">THE WORLD OF ADITYA</p><h2>Explore my city<span>.</span></h2></div><div class="world-instructions"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><small>MOVE</small><span class="key key-e">E</span><small>ENTER</small></div></div>
+<div id="world" class="world"><canvas id="cityCanvas"></canvas><div class="world-vignette"></div>
+ <div class="world-label"><span class="pulse"></span><span id="worldMode">CINEMATIC TOUR</span><b id="worldLocation">CENTRAL DISTRICT</b></div>
+ <div class="world-controls"><button id="tourBtn" class="control-btn">↻ Replay tour</button><button id="freeBtn" class="control-btn active">◎ Free explore</button><button id="resetBtn" class="control-btn">⌖ Reset view</button></div>
+ <div id="nearby" class="nearby hidden"><span>YOU'RE NEAR</span><b id="nearbyName">ABOUT TOWER</b><small>Press <kbd>E</kbd> to enter</small></div>
+ <div class="world-bottom"><span>DRAG TO LOOK AROUND</span><span>WASD / ARROW KEYS TO MOVE</span><span>ESC TO CLOSE</span></div>
+ <div id="districtModal" class="district-modal hidden"><button id="closeModal" class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div>
+ <div id="touchControls" class="touch-controls"><button data-key="w">↑</button><div><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div></div>
+</div><p class="world-caption">A small world for a growing journey. Walk around, find a district and step inside.</p></section>
+<section class="below"><div><p class="eyebrow">THE IDEA</p><h2>Every place has<br/><em>a story to tell.</em></h2></div><p>From the things I'm learning to the projects I'm building, each district represents a different part of my journey. Explore at your own pace.</p></section>
+</main>
+<footer><span>© 2026 ADITYA RAJ</span><span>SMALL STEPS. BIG DREAMS.</span><a href="mailto:ar7aditya720@gmail.com">SAY HELLO ↗</a></footer>
+<script type="module" src="app.js"></script>
+</body></html>
