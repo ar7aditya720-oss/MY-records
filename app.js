@@ -1,6 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 window.addEventListener('error',e=>{const l=document.querySelector('#loading');if(l){l.classList.remove('done');l.innerHTML='<div class="loader-mark">!</div><p>THE CITY COULD NOT START</p><span>'+String(e.message||'Unknown browser error')+'</span><button onclick="location.reload()" style="margin-top:16px;padding:10px 18px;border-radius:24px;border:1px solid #a6bd9c;background:#a6bd9c;color:#152018;cursor:pointer">Reload preview</button>'}});
 window.addEventListener('unhandledrejection',e=>{const l=document.querySelector('#loading');if(l){l.classList.remove('done');l.innerHTML='<div class="loader-mark">!</div><p>THE CITY COULD NOT START</p><span>'+String(e.reason?.message||e.reason||'Module loading error')+'</span><button onclick="location.reload()" style="margin-top:16px;padding:10px 18px;border-radius:24px;border:1px solid #a6bd9c;background:#a6bd9c;color:#152018;cursor:pointer">Reload preview</button>'}});
+document.body.classList.add('three-ready');
 const canvas=document.querySelector('#cityCanvas'), host=document.querySelector('#world');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x82958a);scene.fog=new THREE.Fog(0x82958a,34,100);
 const camera=new THREE.PerspectiveCamera(48,1,.1,180);camera.position.set(12,11,17);
