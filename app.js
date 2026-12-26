@@ -3,20 +3,20 @@ window.addEventListener('error',e=>{const l=document.querySelector('#loading');i
 window.addEventListener('unhandledrejection',e=>{const l=document.querySelector('#loading');if(l){l.classList.remove('done');l.innerHTML='<div class="loader-mark">!</div><p>THE CITY COULD NOT START</p><span>'+String(e.reason?.message||e.reason||'Module loading error')+'</span><button onclick="location.reload()" style="margin-top:16px;padding:10px 18px;border-radius:24px;border:1px solid #a6bd9c;background:#a6bd9c;color:#152018;cursor:pointer">Reload preview</button>'}});
 document.body.classList.add('three-ready');
 const canvas=document.querySelector('#cityCanvas'), host=document.querySelector('#world');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x82958a);scene.fog=new THREE.Fog(0x82958a,34,100);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x283b62);scene.fog=new THREE.Fog(0x82958a,34,100);
 const camera=new THREE.PerspectiveCamera(48,1,.1,180);camera.position.set(12,11,17);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 scene.add(new THREE.HemisphereLight(0xe9f0e4,0x405046,2));
 const sun=new THREE.DirectionalLight(0xffdfb0,3.2);sun.position.set(-12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
 const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const groundMat=mat(0x6f806d), roadMat=mat(0x3a4944), sidewalk=mat(0x9ba48f), glass=mat(0x9bb9b4,.28,.25), dark=mat(0x283632), cream=mat(0xd8cbb2), sage=mat(0x829a7c), terracotta=mat(0xb98268), stone=mat(0xb8b3a5);
+const groundMat=mat(0x35435a), roadMat=mat(0x202a3c), sidewalk=mat(0x65728a), glass=mat(0x9bb9b4,.28,.25), dark=mat(0x283632), cream=mat(0xd8cbb2), sage=mat(0x829a7c), terracotta=mat(0xb98268), stone=mat(0xb8b3a5);
 function box(w,h,d,material,x,y,z,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o}
 box(90,.5,90,groundMat,0,-.5,0,false);
 box(90,.06,8,roadMat,0,.01,0,false);box(8,.06,90,roadMat,0,.012,0,false);
 for(let i=-40;i<=40;i+=4){box(.12,.03,.7,mat(0xe2d6ae),i,.05,0,false);box(.7,.03,.12,mat(0xe2d6ae),0,.05,i,false)}
 // sidewalks and plaza
 box(17,.22,17,sidewalk,0,.02,0,false);
-const plaza= new THREE.Mesh(new THREE.CircleGeometry(5,48),mat(0xc7c4ac));plaza.rotation.x=-Math.PI/2;plaza.position.set(0,.16,0);scene.add(plaza);
+const plaza= new THREE.Mesh(new THREE.CircleGeometry(5,48),mat(0x79869c));plaza.rotation.x=-Math.PI/2;plaza.position.set(0,.16,0);scene.add(plaza);
 const districts=[
 {id:'home',name:'CENTRAL PLAZA',title:'Hi, I’m Aditya.',pos:[0,0,0],color:0xb9a987,kicker:'01 / CENTRAL PLAZA',intro:'I build and learn through experiences every day, and I’m interested in exploring AI, neural networks and new technology.',cards:[['A little about this city','This portfolio is a map of my journey — the things I’m learning, the projects I’m building and the milestones along the way.'],['My current focus','Java · Web · AI'],['My approach','Learning something new daily, exploring consistently and building. Small steps, big dreams.']]},
 {id:'about',name:'ABOUT TOWER',title:'Learning something new daily.',pos:[-15,0,-13],color:0x8ea895,kicker:'02 / ABOUT TOWER',intro:'I’m a BCA student, currently in my 2nd year, exploring software development, web technologies, Java, AI tools and creative digital experiences.',cards:[['The person behind the code','Curious by nature, interested in technology and creative digital experiences.'],['Currently','Learning, building and solving problems.'],['Beyond the screen','Photography · Exploring new technology · Continuous learning']]},
@@ -33,13 +33,13 @@ const roof=new THREE.Mesh(new THREE.BoxGeometry(width+.7,.45,width+.7),mat(i===0
 const top=new THREE.Mesh(new THREE.BoxGeometry(width*.65,.35,width*.65),mat(d.color));top.position.y=height+.78;base.add(top);
 for(let y=1.25;y<height-1;y+=1.65)for(let side=0;side<4;side++){const win=new THREE.Mesh(new THREE.BoxGeometry(.72,.86,.09),glass);win.position.set((side===0?1:side===1?-1:0)*(width/2+.045),y+.2,side===2?width/2+.05:side===3?-width/2-.05:0);if(side>1)win.rotation.y=Math.PI/2;base.add(win)}
 const door=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.8,.15),dark);door.position.set(0,1.1,width/2+.09);base.add(door);
-const pad=new THREE.Mesh(new THREE.BoxGeometry(width+2,.16,width+2),mat(0x9aa58d));pad.position.y=.08;base.add(pad);
+const pad=new THREE.Mesh(new THREE.BoxGeometry(width+2,.16,width+2),mat(0x53627c));pad.position.y=.08;base.add(pad);
 const marker=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.25,16),mat(0xe9d1a2, .4, .2));marker.position.set(0,height+1.15,0);base.add(marker);
 clickable.push({d,base,marker});d.worldPos=new THREE.Vector3(x,0,z);
 }
 districts.forEach(makeBuilding);
 // city props: street lamps, trees, houses
-function tree(x,z,s=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16*s,.22*s,1.3*s,8),mat(0x675343));trunk.position.set(x,.65*s,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15*s,1),mat(0x66836a));crown.position.set(x,1.9*s,z);crown.castShadow=true;scene.add(crown);const crown2=new THREE.Mesh(new THREE.IcosahedronGeometry(.72*s,1),mat(0x819b78));crown2.position.set(x+.35*s,2.35*s,z-.1*s);scene.add(crown2)}
+function tree(x,z,s=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16*s,.22*s,1.3*s,8),mat(0x675343));trunk.position.set(x,.65*s,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15*s,1),mat(0x3f665e));crown.position.set(x,1.9*s,z);crown.castShadow=true;scene.add(crown);const crown2=new THREE.Mesh(new THREE.IcosahedronGeometry(.72*s,1),mat(0x608875));crown2.position.set(x+.35*s,2.35*s,z-.1*s);scene.add(crown2)}
 for(let i=0;i<34;i++){let x=((i*17)%74)-37,z=((i*29)%74)-37;if(Math.abs(x)<8||Math.abs(z)<7)continue;tree(x,z,.65+(i%4)*.12)}
 function lamp(x,z){const g=new THREE.Group();g.position.set(x,0,z);const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,2.6,8),dark);p.position.y=1.3;g.add(p);const l=new THREE.Mesh(new THREE.SphereGeometry(.22,12,12),mat(0xffe3a8,.3));l.position.y=2.65;g.add(l);const glow=new THREE.PointLight(0xffd79b,.8,6);glow.position.y=2.6;g.add(glow);scene.add(g)}for(let x=-32;x<=32;x+=16){lamp(x,5);lamp(x,-5)}for(let z=-32;z<=32;z+=16){lamp(5,z);lamp(-5,z)}
 // Original comic-style web-slinger, built from lightweight articulated geometry.
@@ -60,7 +60,7 @@ function swingTo(d){if(!d)return;closeDistrict();setMode('free');swing={d,start:
 const keys={};let mode='tour',tourStart=performance.now(),lastTime=0,activeDistrict=null,near=null,drag=false,lastX=0,lastY=0,yaw=0,pitch=.32;
 const modeText=document.querySelector('#worldMode'),locationText=document.querySelector('#worldLocation'),nearby=document.querySelector('#nearby'),nearName=document.querySelector('#nearbyName'),modal=document.querySelector('#districtModal'),modalContent=document.querySelector('#modalContent');
 function setMode(m){mode=m;modeText.textContent=m==='tour'?'CINEMATIC TOUR':'FREE EXPLORATION';document.querySelector('#freeBtn').classList.toggle('active',m==='free');document.querySelector('#tourBtn').classList.toggle('active',m==='tour');}
-function startTour(){swing=null;setMode('tour');tourStart=performance.now();near=null;nearby.classList.add('hidden');closeDistrict()}
+function startTour(){swing=null;web.visible=false;arms[1].rotation.x=0;setMode('tour');tourStart=performance.now();near=null;nearby.classList.add('hidden');closeDistrict()}
 function startFree(){setMode('free');}
 function closeDistrict(){modal.classList.add('hidden');activeDistrict=null}
 function enterDistrict(d){activeDistrict=d;const cards=(d.cards||[]).map(c=>'<article class="info-card"><small>DISCOVER</small><h3>'+c[0]+'</h3><p>'+c[1]+'</p></article>');const projects=(d.projects||[]).map(p=>'<article class="info-card"><small>'+p[1]+'</small><h3>'+p[0]+'</h3><p>'+p.slice(2,4).join(' · ')+'</p><a href="'+p[4]+'" target="_blank" rel="noopener">OPEN PROJECT / VERIFY ↗</a>'+(p[5]?'<a href="'+p[5]+'" target="_blank" rel="noopener">LIVE PROJECT ↗</a>':'')+'</article>');const links=(d.links||[]).map(l=>'<article class="info-card"><small>CONNECT</small><h3>'+l[0]+'</h3><a href="'+l[1]+'" target="_blank" rel="noopener">OPEN ↗</a></article>');modalContent.innerHTML='<p class="modal-kicker">'+d.kicker+'</p><h2 class="modal-title">'+d.title+'</h2><p class="modal-intro">'+d.intro+'</p><div class="modal-grid">'+[...cards,...projects,...links].join('')+'</div>';modal.classList.remove('hidden');if(d.id==='projects')setupProjectDeck(d);if(d.id==='arcade')setupArcade();}
@@ -75,11 +75,11 @@ for(const o of clickable)o.marker.rotation.y+=dt*.8;
 const walk=keys.w||keys.a||keys.s||keys.d;avatar.position.y=walk?Math.abs(Math.sin(t*.012))*.07:0;arms.forEach((a,i)=>a.rotation.z=walk?Math.sin(t*.012+i*Math.PI)*.3:0);
 renderer.render(scene,camera)}
 requestAnimationFrame(animate);
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e'&&near&&!activeDistrict&&!swing)swingTo(near);if(k==='escape')closeDistrict()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e'&&near&&!activeDistrict&&!swing)swingTo(near);if(k==='escape'){swing=null;web.visible=false;arms[1].rotation.x=0;closeDistrict()}});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 host.addEventListener('pointerdown',e=>{if(e.target!==canvas)return;drag=true;lastX=e.clientX;lastY=e.clientY;host.setPointerCapture(e.pointerId)});host.addEventListener('pointermove',e=>{if(!drag||mode!=='free'||swing)return;yaw-=(e.clientX-lastX)*.004;pitch=THREE.MathUtils.clamp(pitch+(e.clientY-lastY)*.003,-.1,.8);lastX=e.clientX;lastY=e.clientY});host.addEventListener('pointerup',()=>drag=false);host.addEventListener('pointercancel',()=>drag=false);
 document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
 document.querySelector('#startExplore').onclick=()=>{startFree();host.scrollIntoView({behavior:'smooth',block:'center'})};document.querySelector('#replayTour').onclick=startTour;document.querySelector('#tourBtn').onclick=startTour;document.querySelector('#freeBtn').onclick=startFree;document.querySelector('#resetBtn').onclick=()=>{swing=null;web.visible=false;closeDistrict();avatar.position.set(0,0,9);yaw=0;pitch=.32;startFree()};document.querySelector('#closeModal').onclick=closeDistrict;
-document.querySelector('#soundlessTheme').onclick=()=>{const light=document.body.classList.toggle('light');document.querySelector('#soundlessTheme').innerHTML=light?'☾ <span>Dark</span>':'☼ <span>Light</span>';scene.background=new THREE.Color(light?0xb9c8bc:0x82958a);scene.fog.color.copy(scene.background)};
+document.querySelector('#soundlessTheme').onclick=()=>{const light=document.body.classList.toggle('light');document.querySelector('#soundlessTheme').innerHTML=light?'☾ <span>Dark</span>':'☼ <span>Light</span>';scene.background=new THREE.Color(light?0x9bb6d0:0x82958a);scene.fog.color.copy(scene.background)};
 
 function setupProjectDeck(d){
  const grid=modalContent.querySelector('.modal-grid');const projects=d.projects;let index=0,startX=null;
