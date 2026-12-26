@@ -4,3 +4,20 @@
 body.three-ready #fallbackCanvas{display:none}
 #cityCanvas{position:relative;z-index:0}
 .world-vignette{z-index:1}
+
+:root{--bg:#0a1020;--panel:#151e34;--ink:#fff5e6;--muted:#aebbd2;--line:#ffffff28;--sage:#ff5263;--gold:#f4cc81}
+body{background:radial-gradient(ellipse at 85% 8%,#202e51 0%,transparent 40%),#0a1020}
+.hero h1 em,.below h2 em{color:#ff5263}.primary-btn,.brand-mark,.loader-mark{background:#ff5263;color:#fff}
+#districtNav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#districtNav button,#openNearby,.deck-controls button,.game-start{border:1px solid #ffffff40;background:#19243c;color:#fff5e6;border-radius:24px;padding:10px 14px;font:10px 'DM Mono',monospace;cursor:pointer}
+#districtNav button:hover,#openNearby:hover,.deck-controls button:hover,.game-start:hover{background:#c91f36}
+.world{background:#82958a}.district-modal{background:#101a30f5;border-color:#ff526366}
+.project-deck,.arcade-game{margin-top:20px;position:relative}
+.deck-card{border:1px solid #ffffff35;border-radius:16px;padding:25px;background:linear-gradient(135deg,#243758,#141b30);touch-action:pan-y;min-height:170px}
+.deck-card h3{font-size:clamp(22px,4vw,38px);margin:10px 0}.deck-card p,.arcade-game p{color:#c0cbe0;font-size:14px}.deck-card a{display:inline-block;color:#ff8190;margin:10px 15px 0 0;font:11px 'DM Mono',monospace}
+.deck-card small,.project-deck>small,.game-status{font:10px 'DM Mono',monospace;color:#ff8290;letter-spacing:1px}
+.deck-controls{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.deck-controls span{font:11px 'DM Mono',monospace}
+.web-pull .deck-card{animation:webpull .35s ease-out}.web-pull .web-thread{position:absolute;top:0;left:0;width:100%;height:3px;background:#fff;transform-origin:left;animation:thread .35s ease-out;pointer-events:none}
+@keyframes webpull{from{opacity:.3;transform:translateX(24px) rotate(2deg)}to{opacity:1;transform:none}}@keyframes thread{from{transform:scaleX(0)}to{transform:scaleX(1);opacity:0}}
+.game-field{height:170px;position:relative;background:#19243c;border:1px solid #ffffff30;border-radius:12px;margin-top:12px}.target{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:#ff5263;color:white;font-size:24px;cursor:pointer}.game-status{margin-top:12px}
+body.light{--bg:#f3e9dc;--ink:#172033;--muted:#48576e;--line:#17203330;--panel:#fff;background:#f3e9dc}
